@@ -1,0 +1,62 @@
+/* Reference PDF: body FZST 11.04 pt; heading SimHei Bold 18 pt.
+   Full original fonts are not supplied. Use installed Song/Hei fallbacks. */
+#preview-section { overflow-x: auto; }
+#preview {
+  width: 210mm;
+  max-width: none;
+  margin: 20px auto;
+  color: #000;
+  font: 300 11.04pt/1.05 "FZShuSong-Z01S", "FZSong-Z01S", SimSun, "Songti SC", serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  overflow-wrap: anywhere;
+}
+#preview .record-page {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 19mm 14mm 22mm;
+  background: #fff;
+  box-shadow: 0 2px 12px #20332f12;
+}
+#preview .record-heading { position: relative; height: 41.7mm; }
+#preview h1 {
+  position: absolute;
+  top: 21.5mm;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font: 700 18pt/1.2 SimHei, "Heiti SC", "PingFang SC", sans-serif;
+  letter-spacing: 0;
+}
+#preview .record-intro { position: absolute; bottom: 0; margin: 0; padding: 0 1.5pt; line-height: 12.43pt; }
+#preview .record-barcode { position: absolute; top: -42.18pt; right: 9.95pt; width: 191.285pt; margin: 0; text-align: center; color: #000; transform: translateY(-.32pt); }
+/* Code 39: 319 modules of ink/gaps plus two 10-module quiet zones.
+   The ink region retains the reference's 180 pt footprint. */
+#preview .record-barcode svg { display: block; width: 191.285pt; height: 33.67pt; }
+#preview .record-barcode figcaption { display: flex; flex-direction: column; margin-top: 0; transform: translateY(1.25pt); }
+#preview .barcode-value { align-self: center; font: 700 7.75pt/8.25pt "Courier New", monospace; letter-spacing: 0; white-space: nowrap; transform: scaleX(1.35484); transform-origin: center top; }
+#preview table { width: 100%; border-collapse: collapse; table-layout: fixed; font: inherit; }
+#preview th, #preview td { padding: 0 3pt; border: 1.004pt solid #000; text-align: center; font-weight: inherit; vertical-align: middle; }
+#preview .identity-table tr, #preview .details-table thead tr { height: 24.85pt; }
+/* Draw the shared seam only with the detail table's top border. */
+#preview .identity-table tr:last-child td { border-bottom: 0; }
+#preview .details-table { margin-top: 0; }
+#preview .details-table .records-body tr { height: 36.15pt; }
+#preview .details-table .unit-cell { padding: 3pt 4pt; }
+#preview .details-table .records-body td { line-height: 13pt; }
+#preview .summary-table tr { height: 49.7pt; }
+#preview .summary-table td { line-height: 11.5pt; }
+#preview .summary-table .summary-description { text-align: left; vertical-align: top; padding: 3pt 5.2pt; }
+/* Reference: comma x=269.864 pt, about 109.2 pt after the date's left edge. */
+#preview .summary-line { display: grid; grid-template-columns: 109.2pt minmax(0, 1fr); align-items: start; }
+#preview .summary-date { white-space: nowrap; }
+#preview .summary-table td:nth-child(n+3) { padding: 0 1pt; }
+#preview .summary-table .summary-months { vertical-align: top; }
+#preview .summary-months span { display: block; }
+#preview .record-remarks { margin-top: 11pt; line-height: 11.3pt; }
+#preview .record-remarks p { margin: 0 0 5pt; line-height: inherit; }
+#preview .record-remarks .remarks-title { margin: 0 0 3pt 6pt; break-after: avoid; }
+#preview .record-remarks p { orphans: 2; widows: 2; }
+#preview .record-generation { display: grid; grid-template-columns: 1fr auto auto; gap: 24pt; margin: 26pt 10pt 0; line-height: 12pt; }
+#preview .personal-remarks{white-space:pre-wrap;line-height:inherit;margin:0 0 5pt;tab-size:2;orphans:2;widows:2}
