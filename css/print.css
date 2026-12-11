@@ -13,6 +13,7 @@
   #preview .record-page { width: auto; min-height: 0; padding: 0; margin: 0; box-shadow: none; }
   #preview .record-main { padding-top: 19mm; }
   #preview thead { display: table-header-group; }
+  #preview .details-fit-first-page thead { display: table-row-group; }
   #preview tr { break-inside: avoid; page-break-inside: avoid; }
   #preview .record-generation { break-inside: avoid; }
   body:not(.print-ready) #print-locked { display: block !important; }

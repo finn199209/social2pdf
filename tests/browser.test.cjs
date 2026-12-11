@@ -47,7 +47,7 @@ const assert = require('node:assert/strict');
     assert.deepEqual(summaryStyle,{align:'left',vertical:'top'});
     const barcodeSize = await svg.evaluate(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height}));
     assert.ok(Math.abs(barcodeSize.width-191.285*4/3)<.1);
-    assert.ok(Math.abs(barcodeSize.height-33.67*4/3)<.1);
+    assert.ok(Math.abs(barcodeSize.height-33.524*4/3)<.1);
     assert.equal(await page.locator('#preview').evaluate(el=>getComputedStyle(el).color),'rgb(0, 0, 0)');
     assert.match(await page.textContent('#preview .record-generation'),/2026-11-30 08:45/);
     assert.deepEqual(await page.locator('#preview .summary-months').allTextContents(),['实际缴费3个月缓缴0个月','实际缴费0个月缓缴0个月','实际缴费0个月缓缴0个月']);

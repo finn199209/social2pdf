@@ -10,9 +10,22 @@
       return el;
     }
     function cell(tag, text, span, rows) {
-      const el = element(tag, text);
+      const el = formatted(tag, text);
       if (span) el.colSpan = span;
       if (rows) el.rowSpan = rows;
+      return el;
+    }
+    function formatted(tag, value, className) {
+      const el = element(tag, undefined, className);
+      if (value === undefined) return el;
+      // Match the reference's half-em advances for digits/date punctuation.
+      // Other letters retain their natural advances so wide glyphs never overlap.
+      const runs = String(value).match(/[0-9 .:\-]+|[^0-9 .:\-]+/g) || [];
+      runs.forEach(run => {
+        if (/^[0-9 .:\-]/.test(run)) {
+          for (const char of run) el.append(element('span', char, 'record-ascii'));
+        } else el.append(doc.createTextNode(run));
+      });
       return el;
     }
     function columns(table, widths) {
@@ -64,7 +77,10 @@
     data.result.records.forEach(record => {
       const row = element('tr');
       [record.start.replace('-', ''), '－', record.end.replace('-', ''), record.unit, ...record.months].forEach((text, index) => {
-        row.append(element('td', String(text), index === 3 ? 'unit-cell' : undefined));
+        const className = ['month-start', 'month-separator', 'month-end', 'unit-cell'][index];
+        const td = formatted('td', String(text), className);
+        if (index === 1) td.replaceChildren(element('span', String(text), 'record-separator'));
+        row.append(td);
       });
       tbody.append(row);
     });
@@ -77,13 +93,13 @@
     const description = cell('td');
     description.className = 'summary-description';
     const summaryLine = element('div', undefined, 'summary-line');
-    summaryLine.append(element('span', data.generated.replace('T', ' '), 'summary-date'), element('span', `，${label}`, 'summary-total-label'));
+    summaryLine.append(formatted('span', data.generated.replace('T', ' '), 'summary-date'), element('span', `，${label}`, 'summary-total-label'));
     description.append(summaryLine);
     sum.append(description);
     data.summaryMonths.forEach(total => {
       const amount = cell('td');
       amount.className = 'summary-months';
-      amount.append(element('span', '实际缴费'), element('span', `${total}个月`), element('span', '缓缴0个月'));
+      amount.append(element('span', '实际缴费'), formatted('span', `${total}个月`), formatted('span', '缓缴0个月'));
       sum.append(amount);
     });
     summaryBody.append(sum);
@@ -92,14 +108,25 @@
 
     const remarks = element('div', undefined, 'record-remarks');
     remarks.append(element('p', '备注：', 'remarks-title'));
-    if (data.remarks) remarks.append(element('div', data.remarks, 'personal-remarks'));
+    if (data.remarks) remarks.append(formatted('div', data.remarks, 'personal-remarks'));
     main.append(remarks);
     const footer = element('div', undefined, 'record-generation');
-    footer.append(element('span', '证明机构名称（证明专用章）'), element('span', '证明时间'), element('span', data.generated.replace('T', ' ')));
+    footer.append(element('span', '证明机构名称（证明专用章）'), element('span', '证明时间'), formatted('span', data.generated.replace('T', ' ')));
     main.append(footer);
     fragment.append(main);
     return fragment;
   }
 
-  root.RecordPreview = Object.freeze({ render });
+  function preparePrint(container) {
+    const page = container.querySelector('.record-main');
+    const table = container.querySelector('.details-table');
+    const rows = container.querySelector('.records-body');
+    if (!page || !table || !rows) return;
+    const contentBottom = rows.getBoundingClientRect().bottom - page.getBoundingClientRect().top;
+    // A4 height minus the 22 mm bottom margin. Screen preview has the same
+    // fixed paper width and top padding as print, so row wrapping matches.
+    table.classList.toggle('details-fit-first-page', contentBottom <= 275 * 96 / 25.4);
+  }
+
+  root.RecordPreview = Object.freeze({ render, preparePrint });
 })(window);

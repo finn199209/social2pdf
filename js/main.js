@@ -33,6 +33,7 @@ function generate() {
     $('preview').replaceChildren(content);
     $('preview-section').hidden = false;
     document.body.classList.add('print-ready');
+    RecordPreview.preparePrint($('preview'));
     return true;
   } catch (error) {
     $('form-error').textContent = error.message;
