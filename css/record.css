@@ -53,10 +53,13 @@
 #preview .record-ascii { display: inline-block; width: .5em; font-family: "Times New Roman", Times, serif; white-space: pre; text-align: left; }
 #preview .summary-table tr { height: 49.7pt; }
 #preview .summary-table td { line-height: 11.5pt; }
-#preview .summary-table .summary-description { text-align: left; vertical-align: top; padding: 3pt 5.2pt; }
+#preview .summary-table .summary-description { text-align: left; vertical-align: top; padding: 4.5pt 5.2pt 3pt; }
 /* Reference: comma x=269.864 pt, about 109.2 pt after the date's left edge. */
 #preview .summary-line { display: grid; grid-template-columns: 109.2pt minmax(0, 1fr); align-items: start; }
-#preview .summary-date { white-space: nowrap; }
+#preview .record-date { white-space: nowrap; }
+#preview .record-date .record-ascii { font-family: inherit; text-align: center; }
+/* Approximate the reference's 4.77 pt dash without changing the date advance. */
+#preview .record-date-hyphen { transform: translateY(-1.55pt) scaleX(1.82); }
 #preview .summary-table .summary-months {
   padding: 0 1pt 0 1.42pt;
   text-align: left;

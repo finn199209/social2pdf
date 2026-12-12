@@ -93,13 +93,21 @@
     const description = cell('td');
     description.className = 'summary-description';
     const summaryLine = element('div', undefined, 'summary-line');
-    summaryLine.append(formatted('span', data.generated.replace('T', ' '), 'summary-date'), element('span', `，${label}`, 'summary-total-label'));
+    const generatedDate = formatted('span', data.generated.replace('T', ' '), 'record-date');
+    for (const char of generatedDate.children) {
+      if (char.textContent === '-') char.classList.add('record-date-hyphen');
+    }
+    summaryLine.append(generatedDate, element('span', `，${label}`, 'summary-total-label'));
     description.append(summaryLine);
     sum.append(description);
     data.summaryMonths.forEach(total => {
       const amount = cell('td');
       amount.className = 'summary-months';
-      amount.append(element('span', '实际缴费'), formatted('span', `${total}个月`), formatted('span', '缓缴0个月'));
+      const paidMonths = formatted('span', total);
+      const monthUnit = element('span', '个月', 'summary-month-unit');
+      monthUnit.append(element('span', ',', 'record-ascii'));
+      paidMonths.append(monthUnit);
+      amount.append(element('span', '实际缴费'), paidMonths, formatted('span', '缓缴0个月'));
       sum.append(amount);
     });
     summaryBody.append(sum);
@@ -111,7 +119,7 @@
     if (data.remarks) remarks.append(formatted('div', data.remarks, 'personal-remarks'));
     main.append(remarks);
     const footer = element('div', undefined, 'record-generation');
-    footer.append(element('span', '证明机构名称（证明专用章）'), element('span', '证明时间'), formatted('span', data.generated.replace('T', ' ')));
+    footer.append(element('span', '证明机构名称（证明专用章）'), element('span', '证明时间'), generatedDate.cloneNode(true));
     main.append(footer);
     fragment.append(main);
     return fragment;
