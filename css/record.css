@@ -57,9 +57,13 @@
 /* Reference: comma x=269.864 pt, about 109.2 pt after the date's left edge. */
 #preview .summary-line { display: grid; grid-template-columns: 109.2pt minmax(0, 1fr); align-items: start; }
 #preview .summary-date { white-space: nowrap; }
-#preview .summary-table td:nth-child(n+3) { padding: 0 1pt; }
-#preview .summary-table .summary-months { vertical-align: top; }
+#preview .summary-table .summary-months {
+  padding: 0 1pt 0 1.42pt;
+  text-align: left;
+  vertical-align: top;
+}
 #preview .summary-months > span { display: block; }
+#preview .summary-month-unit { white-space: nowrap; }
 #preview .record-remarks { margin-top: 11pt; line-height: 11.3pt; }
 #preview .record-remarks p { margin: 0 0 5pt; line-height: inherit; }
 #preview .record-remarks .remarks-title { margin: 0 0 3pt 6pt; break-after: avoid; }
